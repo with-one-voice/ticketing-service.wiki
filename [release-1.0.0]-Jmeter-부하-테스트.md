@@ -1,49 +1,8 @@
-<hr>
-<h1>🪑 좌석 선점</h1>
-<h2>✅ 시나리오</h2>
-<p>목적 : 다수의 유저가 동시에 동일한 세션에서 좌석을 선점할 때 시스템 성능 측정</p>
-
-항목 | 값
--- | --
-Thred Group | 유저 : 300명 /  Ramp-up : 15s (초당 20명 증가) / Loop count : 1회
-TimeOut | Connect : 3초, Response : 5초
-HTTP Method | PATCH
-URL | http://localhost/8080/api/seats/${sessionId}/hold
-Headers | Content-type : application/json , Authorization : ${token}
-Body |  
-
-
-<p><strong>개선안</strong></p>
-<ul>
-<li><strong>API 동시성 제어 로직 필요</strong>
-<ul>
-<li>좌석 선점/티켓 생성 모두 원자성 보장, 동시 요청 충돌 방지 필요.</li>
-<li>Redis 기반 분산 Lock 또는 DB-Level Lock 검토.</li>
-</ul>
-</li>
-<li><strong>성공/실패 로그 명확화</strong>
-<ul>
-<li>실패 이유 (좌석 없음, 세션 종료, 예외 발생 등)를 별도 로그 필드로 수집해서 분석하세요.</li>
-</ul>
-</li>
-<li><strong>비동기 처리 고려</strong>
-<ul>
-<li>티켓 생성이 오래 걸린다면 일부 작업을 비동기로 분리하여 병렬 처리할 수 있습니다.</li>
-</ul>
-</li>
-<li><strong>성능 최적화</strong>
-<ul>
-<li>DB 인덱스, 트랜잭션 범위, 서비스 로직 경량화, Redis 캐시 적극 활용.</li>
-</ul>
-</li>
-</ul>
-<!-- notionvc: 96e25bd8-dd40-4f6e-ab36-692bec53b182 -->---
-
 # 🪑 좌석 선점
 
 ## ✅ 시나리오
 
-목적 : 다수의 유저가 동시에 동일한 세션에서 좌석을 선점할 때 시스템 성능 측정
+> 목적 : 다수의 유저가 동시에 동일한 세션에서 좌석을 선점할 때 시스템 성능 측정
 
 | 항목 | 값 |
 | --- | --- |
@@ -70,7 +29,8 @@ Body |  
 
 ### 1. View Results in Table
 
-![image.png](attachment:f6ad88d4-faaf-44e3-8a78-2ea5ea7779b6:image.png)
+![test1](https://github.com/user-attachments/assets/5a608025-cd5c-4fbe-9372-5cf2eebf7bb9)
+
 
 - SampleTime 기준으로 500ms 초과가 다수, 828ms까지 응답 소요됨
 - 일부 요청은 100ms 이하로 빠르게 처리됨
@@ -80,7 +40,7 @@ Body |  
 
 (초당 처리된 요청 수(성공/실패)를 나타냄)
 
-![좌석선점TPS.png](attachment:397c0837-3df4-4ecc-8d35-af8b1fcb100a:좌석선점TPS.png)
+![test2](https://github.com/user-attachments/assets/f05ca7cd-60d0-47b6-a204-5fbabafa4063)
 
 - 초당 10~30건 정도의 처리량이 나옴
 - 일정 시점에 실패(`빨간점`)**가 보임**
@@ -90,7 +50,7 @@ Body |  
 
 (요청에 대한 응답시간 분포) 
 
-![좌석선점RTOT.png](attachment:d55c6728-0990-4f40-be41-d877ec06fd81:좌석선점RTOT.png)
+![test3](https://github.com/user-attachments/assets/42d2980c-f532-4ce9-9698-40668fe5812b)
 
 - 10초 경과 이후부터 응답 시간 급격히 증가해 **5초까지 도달**
 - 결과 해석
@@ -102,7 +62,7 @@ Body |  
 
 (시간 경과에 따라 활성 사용자 수가 어떻게 증가하고 감소하는지 보여줌)
 
-![좌석선점ATOT.png](attachment:dd0da0cd-08e4-48f6-be88-af097cbede3b:좌석선점ATOT.png)
+![test4](https://github.com/user-attachments/assets/fcd0bec9-9c54-4776-bd7a-f5e46234eaef)
 
 - **그래프 해석**
     - **00:00 ~ 00:06**:
@@ -133,7 +93,7 @@ Body |  
 
 ## ✅ 시나리오
 
-목적 : 다수의 유저가 특정 공연의 티켓을 동시에 생성 요청할 때 시스템 성능 측정
+> 목적 : 다수의 유저가 특정 공연의 티켓을 동시에 생성 요청할 때 시스템 성능 측정
 
 | 항목 | 값 |
 | --- | --- |
@@ -161,7 +121,7 @@ Body |  
 
 ### 1. View Results in Table
 
-![image.png](attachment:c357e17d-91cc-4d6d-b1ed-f8c4d9ce1ba4:image.png)
+![test5](https://github.com/user-attachments/assets/71fb125e-1efe-49fe-a4eb-a41f132b5dd5)
 
 - **성공 요청**은 주로 응답 시간이 **3000ms 이상**인 경우
 - 응답 시간이 짧은 요청들 다수는 실패 상태
@@ -169,14 +129,14 @@ Body |  
 
 ### 2. Time-Per-Second
 
-![티켓생성TPS.png](attachment:66876110-0964-4e74-9921-fe41b84c04cf:티켓생성TPS.png)
+![test6](https://github.com/user-attachments/assets/4f787899-d728-4147-82c6-9fb0a1c04a7b)
 
 - 실패 요청이 대부분이며, 성공 요청은 극히 일부 시간대에만 발생
 - TPS 최대치는 약 25TPS로, **100명 유저 대비 성공률 매우 낮음**
 
 ### 3. Response Time Over Time
 
-![티켓생성RTOT.png](attachment:63648221-dad6-469d-8c36-dc94122e9417:티켓생성RTOT.png)
+![test7](https://github.com/user-attachments/assets/f924522e-dae8-4d0f-b254-f370d335f52b)
 
 - 00:00:04~06 사이에 **최대 응답 시간 약 4000ms 도달**, 이후 감소하는 형태
 - 병렬 요청이 몰리며 서버가 응답 지연을 일으키고, 쓰레드 수가 줄어들며 회복하는 흐름
@@ -184,7 +144,7 @@ Body |  
 
 ### 4. Active Threads Over Time
 
-![티켓생성ATOT.png](attachment:898f708a-52ef-48dd-995d-5cc673c0b965:티켓생성ATOT.png)
+![test8](https://github.com/user-attachments/assets/f881cafa-7161-481c-833c-c7bce3efce98)
 
 - 약 00:00:03 부터 100명의 쓰레드가 점진적으로 생성되기 시작해 00:00:08에 피크 (약 30명 이상)을 찍고 다시 줄어듦
 - 10ms ramp-up 설정 대비 느리게 올라가는 이유는 서버 문제일 수 있음..
