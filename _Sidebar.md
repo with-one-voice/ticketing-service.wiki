@@ -11,6 +11,11 @@
 <li><a href="https://github.com/with-one-voice/ticketing-service/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98">코드 컨벤션</a></li>
 </ul>
 
+## <a href="https://github.com/with-one-voice/ticketing-service/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8">테스트</a>
+<ul>
+<li><a href="https://github.com/with-one-voice/ticketing-service/wiki/%5Brelease-1.0.0%5D-Jmeter-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8">[release 1.0.0] Jmeter 부하 테스트</a></li>
+</ul>
+
 ## <a href="https://github.com/with-one-voice/ticketing-service/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85">트러블 슈팅</a> </h1>
 <ul>
 <li><a href="https://github.com/with-one-voice/ticketing-service/wiki/LazyInitializationException">LazyInitializationException</a></li>
