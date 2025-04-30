@@ -1,3 +1,5 @@
-Welcome to the ticketing-service wiki! With One Voice
+# Welcome to the Witeh One Voice wiki!
 
-![withonevoice](https://github.com/user-attachments/assets/c16c6bba-b316-4419-8730-97ac695c5a97)
+# One Ticket
+
+![main](https://github.com/user-attachments/assets/83448ebd-a2d2-48f9-b3b8-7c80804fbbed)
