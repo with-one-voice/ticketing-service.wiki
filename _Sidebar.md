@@ -1,7 +1,7 @@
 # <a href="https://github.com/with-one-voice/ticketing-service/wiki">Home</a>
 
 
-## S.A
+## <a href="https://github.com/with-one-voice/ticketing-service/wiki/S.-A.">S.A</a>
 <ul>
 <li><a href="https://github.com/with-one-voice/ticketing-service/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C">API 명세서</a></li>
 <li><a href="https://github.com/with-one-voice/ticketing-service/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EB%AA%85%EC%84%B8%EC%84%9C">테이블 명세서</a></li>
