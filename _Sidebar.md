@@ -1,7 +1,7 @@
 # <a href="https://github.com/with-one-voice/ticketing-service/wiki">Home</a>
 
 <details>
-<summary>## <a href="https://github.com/with-one-voice/ticketing-service/wiki/S.-A.">S.A</a></summary>
+<summary><h2><a href="https://github.com/with-one-voice/ticketing-service/wiki/S.-A.">S.A</a></h2></summary>
 <ul>
 <li><a href="https://github.com/with-one-voice/ticketing-service/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%84%A4%EA%B3%84%EC%84%9C">인프라 설계서</a></li>
 <li><a href="https://github.com/with-one-voice/ticketing-service/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%A1%B0%EB%8F%84">시스템 구조도</a></li>
